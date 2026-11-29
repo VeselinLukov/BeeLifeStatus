@@ -11,10 +11,6 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RemoveField(
-            model_name='task',
-            name='tags',
-        ),
         migrations.AddField(
             model_name='task',
             name='tags',

@@ -21,7 +21,6 @@ class Migration(migrations.Migration):
                 ('deadline', models.DateTimeField()),
                 ('task_status', models.CharField(choices=[('IP', 'In process'), ('DN', 'Done')], max_length=2)),
                 ('beehives', models.ManyToManyField(to='beehives.beehive', verbose_name='Beehives list')),
-                ('tags', models.ManyToManyField(to='tags.tag', verbose_name='Tags list')),
             ],
         ),
     ]
