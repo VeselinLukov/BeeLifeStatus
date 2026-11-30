@@ -6,13 +6,19 @@ from tasks.models import Task
 class TasksBaseForm(forms.ModelForm):
     class Meta:
         model = Task
-        exclude = ['inspection']
+        fields = '__all__'
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['task_title'].disabled = True
 
         labels = {
             'task_title': "Task title",
             'task_description': "Task description",
             'deadline': "Deadline",
             'task_status': "Task status",
+            'inspection': "Inspection"
         }
 
         widgets = {
@@ -22,6 +28,7 @@ class TasksBaseForm(forms.ModelForm):
             }),
             'deadline': forms.SelectDateWidget(),
             'task_status': forms.Select(),
+            'inspection': forms.SelectMultiple(),
         }
 
         error_messages = {
@@ -38,6 +45,7 @@ class TasksCreateForm(TasksBaseForm):
             'task_description': "Add task description (optional)",
             'deadline': "Choose deadline date",
             'task_status': "Choose task status",
+            'inspection': "Choose inspection to which task should be recorded"
         }
 
 
@@ -53,6 +61,7 @@ class TasksUpdateForm(TasksBaseForm):
             }),
             'deadline': forms.SelectDateWidget(),
             'task_status': forms.Select(),
+            'inspection': forms.SelectMultiple(),
         }
 
         help_texts = {
@@ -60,6 +69,7 @@ class TasksUpdateForm(TasksBaseForm):
             'task_description': "Add task description (optional)",
             'deadline': "Choose deadline date",
             'task_status': "Choose task status",
+            'inspection': "Choose inspection to which task should be recorded",
         }
 
 
