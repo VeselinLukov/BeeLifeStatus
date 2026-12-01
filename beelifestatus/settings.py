@@ -38,6 +38,7 @@ PROJECT_APPS = [
     'beehives',
     'inspections',
     'tasks',
+    'accounts',
 ]
 
 # Application definition
@@ -137,3 +138,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+AUTH_USER_MODEL = 'accounts.AppUser'

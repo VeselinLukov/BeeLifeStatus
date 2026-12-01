@@ -1,8 +1,10 @@
 from django.contrib.auth.base_user import AbstractBaseUser
 from django.contrib.auth.models import PermissionsMixin, UserManager
 from django.contrib.auth.validators import ASCIIUsernameValidator
-from django.core.validators import EmailValidator
+from django.core.validators import EmailValidator, MinLengthValidator, MinValueValidator
 from django.db import models
+
+from tasks.models import Task
 
 
 class AppUser(AbstractBaseUser, PermissionsMixin):
@@ -49,9 +51,55 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
 
     objects = UserManager()
 
-    def clean(self):
-        super().clean()
-        self.email = self.__class__.objects.normalize_email(self.email)
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
 
     def __repr__(self):
         return self.email
+
+
+class Profile(models.Model):
+
+    user = models.OneToOneField(
+        to=AppUser,
+        on_delete=models.CASCADE,
+        primary_key=True,
+    )
+
+    first_name = models.CharField(
+        max_length=50,
+        blank=True,
+        null=True,
+        validators=[
+            MinLengthValidator(2)
+        ],
+    )
+
+    last_name = models.CharField(
+        max_length=50,
+        blank=True,
+        null=True,
+        validators=[
+            MinLengthValidator(2)
+        ]
+    )
+
+    age = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        validators=[
+            MinValueValidator(17)
+        ]
+    )
+
+    profile_photo = models.URLField(
+        blank=True,
+        null=True
+    )
+
+    task = models.ManyToManyField(
+        to=Task,
+        blank=True,
+        related_name='task'
+    )
