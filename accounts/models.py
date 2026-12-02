@@ -51,10 +51,6 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
 
     objects = UserManager()
 
-    def save(self, *args, **kwargs):
-        self.email = self.email.strip().lower()
-        super().save(*args, **kwargs)
-
     def __repr__(self):
         return self.email
 

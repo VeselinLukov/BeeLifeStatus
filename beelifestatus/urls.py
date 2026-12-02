@@ -24,4 +24,5 @@ urlpatterns = [
     path('beehives/', include('beehives.urls')),
     path('inspections/', include('inspections.urls')),
     path('tasks/', include('tasks.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
