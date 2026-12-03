@@ -1,17 +1,19 @@
 {% extends "common/base.html" %}
+{% load placeholder %}
 
 {% block content %}
 	<h1>BeeLifeStatus</h1>
     <form>
-    <input type="text" placeholder="Username">
+        {% csrf_token %}
+        {{ form.email|placeholder:"Email" }}
+        {{ form.email.errors }}
 
-    <input type="email" placeholder="Email">
-
-    <input type="password" placeholder="Password">
-
-    <input type="password" placeholder="Repeat password">
-
-    <button type="submit">Register</button>
+        {{ form.password1|placeholder:"Password" }}
+        {{ form.password1.errors }}
+        {{ form.password2|placeholder:"Repeat Password" }}
+        {{ form.password2.errors }}
+        
+        <button type="submit">Register</button>
     </form>
 
     <div>

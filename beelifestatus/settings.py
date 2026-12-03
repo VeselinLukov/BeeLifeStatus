@@ -39,6 +39,7 @@ PROJECT_APPS = [
     'inspections',
     'tasks',
     'accounts',
+    'common',
 ]
 
 # Application definition
