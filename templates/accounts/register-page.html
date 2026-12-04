@@ -2,9 +2,13 @@
 {% load placeholder %}
 
 {% block content %}
-	<h1>BeeLifeStatus</h1>
-    <form>
+	<h1>BeeLifeStatus Register</h1>
+    <form method="post">
         {% csrf_token %}
+        
+         {{ form.username|placeholder:"Username" }}
+        {{ form.username.errors }}
+        
         {{ form.email|placeholder:"Email" }}
         {{ form.email.errors }}
 
@@ -12,11 +16,11 @@
         {{ form.password1.errors }}
         {{ form.password2|placeholder:"Repeat Password" }}
         {{ form.password2.errors }}
-        
+
         <button type="submit">Register</button>
     </form>
 
     <div>
-        <p>Have an account? <a href="#">Log in</a></p>
+        <p>Have an account? <a href={% url "accounts:login" %}>Log in</a></p>
     </div>
 {% endblock %}

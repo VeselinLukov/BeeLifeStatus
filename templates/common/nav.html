@@ -5,7 +5,34 @@
                   text-amber-400 transition hover:text-amber-300">
             Home
         </a>
+
         <ul class="flex items-center gap-2">
+
+
+            {% if request.user.is_authenticated %}
+                <form method="post" action={% url 'accounts:logout' %}>
+                    {% csrf_token %}
+                    <button class="button" type="submit">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+            <li>
+                <a href="{% url 'accounts:login' %}" class="rounded-lg px-4 py-2 text-sm font-medium
+                          transition duration-200 hover:bg-emerald-700
+                          hover:text-amber-300">
+                    Log in
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'accounts:register' %}" class="rounded-lg px-4 py-2 text-sm font-medium
+                          transition duration-200 hover:bg-emerald-700
+                          hover:text-amber-300">
+                    Register
+                </a>
+            </li>
+            {% endif %}
 
             <li>
                 <a href="{% url 'apiaries:apiary-create' %}" class="rounded-lg px-4 py-2 text-sm font-medium

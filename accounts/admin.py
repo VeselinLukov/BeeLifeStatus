@@ -1,10 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin
-from django.contrib.auth.models import Group
 from django.utils.translation import gettext_lazy as _
 
 from accounts.forms import AppUserChangeForm, AdminUserCreationForm
+from accounts.models import Profile
 
 UserModel = get_user_model()
 
@@ -46,4 +46,11 @@ class UserModelAdmin(UserAdmin):
         ),
     )
 
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ['user', 'first_name', 'last_name', 'age']
+    search_fields = ['user__username', 'user__email', 'first_name', 'last_name']
+    list_select_related = ['user']
+    filter_horizontal = ['task']
 

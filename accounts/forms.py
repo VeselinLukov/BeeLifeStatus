@@ -9,7 +9,7 @@ UserModel = get_user_model()
 
 
 class AppUserCreationForm(UserCreationForm):
-    class Meta:
+    class Meta(UserCreationForm.Meta):
         model = UserModel
         fields = ['email', 'username']
 
@@ -24,7 +24,7 @@ class AppUserCreationForm(UserCreationForm):
 
 
 class AppUserChangeForm(UserChangeForm):
-    class Meta(UserChangeForm.Meta):
+    class Meta:
         model = UserModel
         fields = '__all__'
 

@@ -141,3 +141,6 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'accounts.AppUser'
+
+LOGIN_URL = 'accounts:login'
+LOGOUT_REDIRECT_URL = 'apiaries:home-page'
