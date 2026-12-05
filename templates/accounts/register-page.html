@@ -5,10 +5,10 @@
 	<h1>BeeLifeStatus Register</h1>
     <form method="post">
         {% csrf_token %}
-        
-         {{ form.username|placeholder:"Username" }}
+
+        {{ form.username|placeholder:"Username" }}
         {{ form.username.errors }}
-        
+
         {{ form.email|placeholder:"Email" }}
         {{ form.email.errors }}
 

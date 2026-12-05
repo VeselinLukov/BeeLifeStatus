@@ -1,7 +1,7 @@
-from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import UserCreationForm, UserChangeForm
-from django.core.exceptions import ValidationError
 from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserCreationForm, UserChangeForm, AuthenticationForm
+from django.core.exceptions import ValidationError
 
 from accounts.models import AppUser, Profile
 
@@ -11,22 +11,43 @@ UserModel = get_user_model()
 class AppUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = UserModel
-        fields = ['email', 'username']
+        fields = ['username', 'email']
 
     def clean_email(self):
         email = self.cleaned_data['email'].strip().lower()
 
-        if AppUser.objects.filter(email=email).exists():
+        if AppUser.objects.filter(email__iexact=email).exists():
             raise ValidationError("An account with this email already exists.",
                                   code='exists_email'
                                   )
         return email
+
+    def clean_username(self):
+        username = self.cleaned_data['username'].strip()
+
+        if AppUser.objects.filter(username__iexact=username).exists():
+            raise ValidationError("An account with this username already exists.",
+                                  code='exists_username'
+                                  )
+        return username
 
 
 class AppUserChangeForm(UserChangeForm):
     class Meta:
         model = UserModel
         fields = '__all__'
+
+
+class AppUserLoginForm(AuthenticationForm):
+    username = forms.EmailField(
+        widget=forms.TextInput(
+            attrs={'autofocus': True})
+    )
+    password = forms.CharField(
+        label="Password",
+        strip=False,
+        widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'})
+    )
 
 
 class AdminUserCreationForm(AppUserCreationForm):

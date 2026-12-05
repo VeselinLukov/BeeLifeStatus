@@ -9,6 +9,7 @@ urlpatterns = [
     path('login/', LoginAppUserView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('profile/<int:pk>/', include([
+        # path('', ProfileUpdateView.as_view(), name='edit'),
         path('edit/', ProfileUpdateView.as_view(), name='edit'),
     ])),
 ]

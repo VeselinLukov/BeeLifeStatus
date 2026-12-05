@@ -8,11 +8,6 @@ class TasksBaseForm(forms.ModelForm):
         model = Task
         fields = '__all__'
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        self.fields['task_title'].disabled = True
-
         labels = {
             'task_title': "Task title",
             'task_description': "Task description",
@@ -51,6 +46,7 @@ class TasksCreateForm(TasksBaseForm):
 
 class TasksUpdateForm(TasksBaseForm):
     class Meta(TasksBaseForm.Meta):
+
         widgets = {
             'task_title': forms.TextInput(attrs={
                 'placeholder': 'Insert task title',
@@ -71,6 +67,11 @@ class TasksUpdateForm(TasksBaseForm):
             'task_status': "Choose task status",
             'inspection': "Choose inspection to which task should be recorded",
         }
+
+        # def __init__(self, *args, **kwargs):
+        #     super().__init__(*args, **kwargs)
+        #
+        #     self.fields['task_title'].disabled = True
 
 
 class SearchForm(forms.Form):

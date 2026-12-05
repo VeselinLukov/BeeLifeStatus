@@ -7,11 +7,14 @@ from django.db import models
 from tasks.models import Task
 
 
-class AppUser(AbstractBaseUser, PermissionsMixin):
+"""
+A signal after a profile creation should be appeared.
+"""
 
-    EMAIL_FIELD = "email"
-    USERNAME_FIELD = "username"
-    REQUIRED_FIELDS = ["email"]
+
+class AppUser(AbstractBaseUser, PermissionsMixin):
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = []
 
     username = models.CharField(
         max_length=100,
@@ -56,7 +59,6 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
 
 
 class Profile(models.Model):
-
     user = models.OneToOneField(
         to=AppUser,
         on_delete=models.CASCADE,
