@@ -10,11 +10,6 @@ class ApiaryBaseForm(forms.ModelForm):
         fields = ['name', 'location', 'number_of_hives', 'apiary_description',
                   'image_url']
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        self.fields['name'].disabled = True
-
         labels = {
             'name': "Apiary's name",
             'location': "Apiary's location",
@@ -61,6 +56,11 @@ class ApiaryCreateForm(ApiaryBaseForm):
 
 
 class ApiaryUpdateForm(ApiaryBaseForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].disabled = True
+
     class Meta(ApiaryBaseForm.Meta):
 
         widgets = {

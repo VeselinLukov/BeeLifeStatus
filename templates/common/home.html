@@ -1,6 +1,7 @@
 {% extends 'common/base.html' %}
 
 {% block content %}
+    {% if request.user.is_authenticated %}
     <section id="homePage">
         <span class="mb-1 inline-block rounded-full bg-amber-100 px-4 py-1
                          text-2xl font-semibold text-amber-800">
@@ -32,5 +33,5 @@
             <h2>No apiaries added.</h2>
         {% endfor %}
     </section>
-
+    {% endif %}
 {% endblock %}

@@ -1,9 +1,22 @@
 from django import forms
+from django.core.exceptions import ValidationError
 
 from inspections.models import Inspection
 
 
 class InspectionsBaseForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.has_beehive = self.fields['beehive'].queryset.exists()
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not self.has_beehive:
+            raise ValidationError("You need to have at least one beehive"
+                                  "to create inspection to it.")
+        return cleaned_data
+
     class Meta:
         model = Inspection
         exclude = ['inspection_date']

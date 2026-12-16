@@ -1,19 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-    {{ beehive.beehive_type }}
-    <form method="post">
-        {{ form }}
-        {% csrf_token %}
-        <button>Submit</button>
-        <a href="{% url 'beehives:beehives-list' %}">Cancel</a>
-    </form>
-</body>
-</html>
+{% extends "common/base.html" %}
 
-
-
+{% block content %}
+    
+    {% if not form.has_apiary %}
+        <div class="alert">
+            <p>You need to have at least one apiary, to create beehive to it.</p>
+            <a href="{% url 'apiaries:apiary-create' %}">Create an apiary first</a>
+        </div>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <button type="submit">Create Beehive</button>
+        </form>
+    {% endif %}
+    
+{% endblock %}

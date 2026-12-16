@@ -1,0 +1,36 @@
+{% extends "common/base.html" %}
+{% load placeholder %}
+
+{% block content %}
+    <h1><b>Profile Details</b></h1>
+    {% if profile.profile_photo %}
+        <img src="{{ profile.profile_photo }}" alt="Profile photo" width="150" class="mt-2">
+    {% else %}
+        <p class="mt-2">No profile photo</p>
+    {% endif %}
+
+    <p><strong>Username:</strong> {{ profile.user.username }}</p>
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+    <p><strong>Member since:</strong> {{ profile.user.creation_date|date:"d M Y" }}</p>
+
+    <p><strong>First name:</strong> {{ profile.first_name|default:"Not provided" }}</p>
+    <p><strong>Last name:</strong> {{ profile.last_name|default:"Not provided" }}</p>
+    <p><strong>Age:</strong> {{ profile.age|default:"Not provided" }}</p>
+
+    <h3>Tasks to do:</h3>
+    <ul>
+        {% for task in profile.task.all %}
+            <li>{{ task.task_title }} ({{ task.task_status }})</li>
+        {% empty %}
+            <li>No tasks assigned yet.</li>
+        {% endfor %}
+    </ul>
+
+    <div class="mt-2">
+        <a href="{% url 'accounts:edit' pk=profile.pk %}" class="rounded-lg px-4 py-2 text-sm font-medium
+                          transition duration-200 hover:bg-emerald-700
+                          hover:text-amber-300">Edit Profile</a>
+    
+     
+    </div>
+{% endblock %}

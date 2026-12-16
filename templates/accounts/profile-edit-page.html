@@ -6,7 +6,18 @@
     <form method="post">
         {% csrf_token %}
         {{ form }}
-        <button type="submit">Edit</button>
+        <button type="submit"
+                class="rounded-lg px-4 py-2 text-sm font-medium
+                       transition duration-200 hover:bg-emerald-700
+                       hover:text-amber-300">
+                Edit
+        </button>
+        <a href="{% url 'accounts:details' pk=profile.pk %}"
+           class="rounded-lg px-4 py-2 text-sm font-medium
+                  transition duration-200 hover:bg-emerald-700
+                  hover:text-amber-300">
+                Cancel
+        </a>
     </form>
 
 {% endblock %}

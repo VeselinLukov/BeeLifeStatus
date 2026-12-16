@@ -1,17 +1,25 @@
 from django import forms
+from django.core.exceptions import ValidationError
 
 from beehives.models import Beehive
 
 
 class BeehiveBaseForm(forms.ModelForm):
-    class Meta:
-        model = Beehive
-        exclude = ['installation_date']
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['beehive_number'].disabled = True
+        self.has_apiary = self.fields['apiary'].queryset.exists()
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not self.has_apiary:
+            raise ValidationError("You need to have at least one apiary"
+                                  "to create beehive to it.")
+        return cleaned_data
+
+    class Meta:
+        model = Beehive
+        exclude = ['installation_date']
 
         labels = {
             'beehive_number': "Beehive number",
@@ -51,6 +59,11 @@ class BeehiveCreateForm(BeehiveBaseForm):
 
 
 class BeehiveUpdateForm(BeehiveBaseForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['beehive_number'].disabled = True
+
     class Meta(BeehiveBaseForm.Meta):
         widgets = {
             'beehive_number': forms.NumberInput(

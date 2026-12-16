@@ -25,4 +25,3 @@ class Task(models.Model):
         to=Inspection,
         verbose_name="Inspections list"
     )
-

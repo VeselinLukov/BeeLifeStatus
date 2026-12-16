@@ -1,9 +1,22 @@
 from django import forms
+from django.core.exceptions import ValidationError
 
 from tasks.models import Task
 
 
 class TasksBaseForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.has_inspection = self.fields['inspection'].queryset.exists()
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not self.has_inspection:
+            raise ValidationError("You need to have at least one inspection"
+                                  "to create task to it.")
+        return cleaned_data
+
     class Meta:
         model = Task
         fields = '__all__'
@@ -45,8 +58,12 @@ class TasksCreateForm(TasksBaseForm):
 
 
 class TasksUpdateForm(TasksBaseForm):
-    class Meta(TasksBaseForm.Meta):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
+        self.fields['task_title'].disabled = True
+
+    class Meta(TasksBaseForm.Meta):
         widgets = {
             'task_title': forms.TextInput(attrs={
                 'placeholder': 'Insert task title',
@@ -67,11 +84,6 @@ class TasksUpdateForm(TasksBaseForm):
             'task_status': "Choose task status",
             'inspection': "Choose inspection to which task should be recorded",
         }
-
-        # def __init__(self, *args, **kwargs):
-        #     super().__init__(*args, **kwargs)
-        #
-        #     self.fields['task_title'].disabled = True
 
 
 class SearchForm(forms.Form):

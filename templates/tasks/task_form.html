@@ -1,16 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-    {{ task.task_title }}
-    <form method="post">       
-        {{ form }}
-        {% csrf_token %}
-        <button>Submit</button>
-        <a href="{% url 'tasks:tasks-list' %}">Cancel</a>
-    </form>
-</body>
-</html>
+{% extends "common/base.html" %}
+
+{% block content %}
+    
+    {% if not form.has_inspections %}
+        <div class="alert">
+            <p>You need to have at least one inspection, to create task to it.</p>
+            <a href="{% url 'inspections:inspection-create' %}">Create an inspection first</a>
+        </div>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <button type="submit">Create Task</button>
+        </form>
+    {% endif %}
+    
+{% endblock %}

@@ -54,6 +54,9 @@ class AppUser(AbstractBaseUser, PermissionsMixin):
 
     objects = UserManager()
 
+    def __str__(self):
+        return self.username
+
     def __repr__(self):
         return self.email
 
@@ -101,3 +104,7 @@ class Profile(models.Model):
         blank=True,
         related_name='task'
     )
+
+    def __str__(self):
+        return self.user.username
+    
