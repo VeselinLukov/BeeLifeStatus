@@ -24,11 +24,19 @@
             <p>Created at: {{ apiary.created_at|date:"j F Y, H:i" }}</p>
             <p>Updated at: {{ apiary.updated_at|date:"j F Y, H:i" }}</p>
             <p>Description: {{ apiary.apiary_description }}</p>
-            <a href="{% url 'apiaries:apiary-update' apiary.pk %}">Edit</a>
-            <a href="{% url 'apiaries:apiary-delete' apiary.pk %}">Delete</a>
+            <a href="{% url 'apiaries:apiary-update' apiary.pk %}" class="rounded-lg px-4 py-1 text-sm font-medium
+                       transition duration-200 hover:bg-emerald-700
+                       hover:text-amber-300">
+                Edit
+            </a>
+            <a href="{% url 'apiaries:apiary-delete' apiary.pk %}" class="rounded-lg px-4 py-1 text-sm font-medium
+                       transition duration-200 hover:bg-emerald-700
+                       hover:text-amber-300">
+                Delete
+            </a>
             
             </article>
-            <hr>
+            <hr class="mt-2">
         {% empty %}
             <h2>No apiaries added.</h2>
         {% endfor %}

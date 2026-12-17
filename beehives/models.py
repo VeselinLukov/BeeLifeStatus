@@ -41,3 +41,6 @@ class Beehive(models.Model):
         on_delete=models.CASCADE,
         related_name="beehives"
     )
+
+    def __str__(self):
+        return f"Beehive number {str(self.beehive_number)}"

@@ -11,8 +11,9 @@
         <form method="post">
             {% csrf_token %}
             {{ form.non_field_errors }}
-            {{ form.as_p }}
+            {{ form }}
             <button type="submit">Create Inspection</button>
+            <a href="{% url 'inspections:inspections-list' %}">Cancel</a>
         </form>
     {% endif %}
     

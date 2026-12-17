@@ -51,6 +51,12 @@ INSTALLED_APPS = [
                      'django.contrib.sessions',
                      'django.contrib.messages',
                      'django.contrib.staticfiles',
+                     'rest_framework',
+                     'rest_framework_simplejwt',
+                     'rest_framework_simplejwt.token_blacklist',
+                     'drf_spectacular',
+                     'drf_spectacular_sidecar',
+                     'django_filters',
                  ] + PROJECT_APPS
 
 MIDDLEWARE = [
@@ -91,6 +97,17 @@ DATABASES = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
+}
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'BeeLifeStatus API',
+    'DESCRIPTION': 'Organize and maintain your apiaries with the included beehives; create inspections and add'
+                   'tasks to them',
+    'VERSION': '1.0.0',
 }
 
 # Password validation
