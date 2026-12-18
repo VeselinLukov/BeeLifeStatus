@@ -1,7 +1,9 @@
 from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, UpdateView, DeleteView
 
@@ -10,6 +12,17 @@ from apiaries.models import Apiary
 
 
 def home_view(request: HttpRequest) -> HttpResponse:
+    if not request.user.is_authenticated:
+        form = AuthenticationForm(request, data=request.POST or None)
+        if request.method == 'POST' and form.is_valid():
+            login(request, form.get_user())
+            return redirect('apiaries:home-page')
+
+        context = {
+            'form': form,
+            'page_title': 'Login',
+        }
+        return render(request, '../templates/common/home.html', context)
     total_apiaries_count = Apiary.objects.count()
     apiaries = Apiary.objects.order_by('-created_at')
 

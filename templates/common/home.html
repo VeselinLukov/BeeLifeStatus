@@ -1,4 +1,5 @@
 {% extends 'common/base.html' %}
+{% load placeholder %}
 
 {% block content %}
     {% if request.user.is_authenticated %}
@@ -41,5 +42,19 @@
             <h2>No apiaries added.</h2>
         {% endfor %}
     </section>
+        {% else %}
+        <section id="loginPage">
+            <h1>BeeLifeStatus Log in</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.errors }}
+                {{ form.username|placeholder:"Email" }}
+                {{ form.username.errors}}
+        
+                {{ form.password|placeholder:"Password" }}
+                {{ form.password.errors }}
+                <button type="submit">Log in</button>
+          </form>
+        </section>
     {% endif %}
 {% endblock %}
