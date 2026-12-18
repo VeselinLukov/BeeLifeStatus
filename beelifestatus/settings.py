@@ -42,6 +42,9 @@ PROJECT_APPS = [
     'common',
 ]
 
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:3000',
+]
 # Application definition
 
 INSTALLED_APPS = [
